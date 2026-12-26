@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "topics": [
+    {
+      "id": "start",
+      "title": "Getting started",
+      "body": "1. Home → + Add, pick each Roblox app (clones count as separate accounts).\n2. Tap the account and enter its Roblox username. ReBlox pulls the profile and avatar from Roblox. With root this step happens on its own.\n3. Give it somewhere to rejoin: a target on the account, or a default game in Settings.\n4. Tap the chips on Home: notifications, battery exemption, display over other apps, root.\n5. Start. The header shows how many accounts are in game."
+    },
+    {
+      "id": "status",
+      "title": "What the statuses mean",
+      "body": "• In game: the account is in a server.\n• Online, not in a game: Roblox is open but on the home screen, or Roblox hides the game (see \"Online while I'm playing\").\n• Offline: the account isn't signed in anywhere.\n• Not running / the app closed (root): the Roblox app isn't running.\n• Didn't join a server: it was launched but never reached a game within the join timeout.\n• Disconnected (code …): Roblox kicked or dropped the account. The code is explained under Disconnect codes.\n• Launching…: a rejoin is in progress.\n• Possible drop, verifying…: something looks wrong; ReBlox is double-checking with fresh probes before doing anything.\n• Running (game not confirmed): the app is running but ReBlox can't tell which game it's in (common when presence is hidden).\n• Online/Offline · unverified: presence has never shown this account in a game, so ReBlox won't act on it yet (see \"Can't verify yet\").\n• Waiting for internet: the phone has no working connection; ReBlox holds off.\n• Paused after failed rejoins: too many tries in a row; it waits 10 minutes.\nNothing is treated as a drop until the grace period passes, so a quick server hop doesn't trigger anything."
+    },
+    {
+      "id": "checks",
+      "title": "How ReBlox avoids false alarms",
+      "body": "A drop is never decided from a single signal. ReBlox combines independent checks:\n• Process (root): two different commands (pidof and ps) must both say the app is gone, on two passes in a row. A failed or timed-out root command counts as \"unknown\", never \"gone\".\n• Roblox log (root): a kick code after the last join. A plain disconnect line alone is ignored.\n• Presence (Roblox's public service): \"not in a game\" only counts once presence has been seen showing this account in a game, and only if the reading is fresh and repeated.\n• Roblox says in game right now: this beats everything else.\n\nThen the drop has to last through the grace period, and a final deep check re-probes the process, the window focus, the log, a fresh presence reading, and when it was last online. Any contradiction cancels the action (\"Held off\" in Logs). Nothing happens during the first 12 seconds after Start, while the phone has no internet, or after the phone slept."
+    },
+    {
+      "id": "unverified",
+      "title": "Can't verify yet",
+      "body": "Roblox presence is public but can be wrong for some privacy settings: it may say Offline for an account that is actually playing. So ReBlox only trusts \"not in a game\" after it has seen presence report this account in a game at least once.\n• The first check after you press Start doesn't need verification: if an account isn't in a game then, ReBlox treats it as not in game after a couple of readings (still double-checked) and rejoins it.\n• After that first check, press Rejoin once if needed. When it joins and presence shows it, the account is verified and auto-rejoin keeps working.\n• In root mode this doesn't block drops caused by the app closing or a kick, which are detected from the process and logs instead.\n• If presence never shows the account in a game, loosen the account's privacy settings or use root mode."
+    },
+    {
+      "id": "modes",
+      "title": "Root mode vs presence only",
+      "body": "Presence only (no root): ReBlox asks Roblox's public presence service about each username every 20 seconds or so. Drops show within about a minute.\n\nRoot mode: ReBlox also checks whether each Roblox app is running and reads Roblox's own logs, so it sees joins, kicks and disconnect codes within seconds. Presence is still used as a cross-check.\n\nRoot mode is used automatically when root is granted. You can turn it off in Settings."
+    },
+    {
+      "id": "rejoin",
+      "title": "Auto-rejoin, targets and the default game",
+      "body": "Auto-rejoin is off until you turn it on in Settings. When an account drops, ReBlox reopens Roblox and sends it to:\n• the account's own target (place ID, game link, private server link or share link), or\n• the default game from Settings, if the account has no target.\n\nWith no target and no default game, ReBlox only watches.\n\nSafety brakes: it waits out the join timeout after each launch, backs off after failures, and pauses an account for 10 minutes after the max tries. If Roblox says the account joined from another device (codes 264/273), it doesn't fight that session.\n\nAuto-rejoin automates the Roblox client, which is a gray area under Roblox's Terms."
+    },
+    {
+      "id": "schedules",
+      "title": "Rejoin schedules",
+      "body": "Settings → Rejoin schedules. Add as many as you like:\n• At a time: for example 06:00 and 18:00, on the days you choose.\n• Repeat every…: every N minutes (10 to 2880), for example every 6 hours.\n• Each schedule can target all accounts or only some.\n\nA scheduled rejoin restarts the account even if it's in a game, which is the point (a fresh client). It skips when monitoring is paused. If ReBlox wasn't running at the exact time, a time-based schedule still fires within 10 minutes. A schedule never fires for a moment before you created it."
+    },
+    {
+      "id": "codes",
+      "title": "Disconnect codes",
+      "body": "{{kick_codes}}\n\nOther codes are shown as \"unlisted\". Roblox occasionally changes them."
+    },
+    {
+      "id": "username",
+      "title": "Stuck on \"Set a username\"",
+      "body": "Without root, ReBlox needs each account's Roblox username to check presence.\n• Open the account and type the username (the @name, not the display name).\n• If Logs says \"No Roblox user named …\", check the spelling.\n• With root, open Roblox once on that account; ReBlox reads the user from the app."
+    },
+    {
+      "id": "online",
+      "title": "Shows \"Online\" or \"Offline\" while I'm in a game",
+      "body": "Presence is public but can lag by up to a minute and can be inaccurate for some privacy settings. That's why ReBlox waits for repeated readings, never trusts a reading from an unverified account (see \"Can't verify yet\"), and double-checks before acting.\n• In root mode ReBlox reads the game from the app itself, so presence is only a cross-check.\n• Without root, check Roblox → Settings → Privacy and let others see your activity."
+    },
+    {
+      "id": "launch",
+      "title": "Rejoin opens nothing or doesn't join",
+      "body": "• Without root, Android blocks apps from opening other apps in the background. Allow \"Display over other apps\" for ReBlox (chip on Home).\n• Check the target. Settings → Default game → Check confirms a place ID is real.\n• Private server links need the full link with the code.\n• Some clones handle links differently. Root mode launches them more reliably.\n• Logs → Rejoins shows each attempt and why it happened."
+    },
+    {
+      "id": "keep-alive",
+      "title": "Monitoring stops by itself",
+      "body": "ReBlox keeps itself alive in layers: a foreground notification, an automatic restart if the task is swiped away or the service is destroyed, a watchdog alarm every few minutes, a background job as a second timer, a restart scheduled when it crashes, and, with root, a root-owned watchdog that survives Force stop. Settings → Keep alive shows which are active, and Logs shows \"Monitoring was restarted\" each time one saved it.\n\nWhat can still stop it:\n• Force stop in Android settings (without root). Press Stop inside ReBlox instead.\n• Phones that block background starts. Exempt ReBlox from battery optimization (chip on Home) and allow autostart:\n• Xiaomi / Redmi / POCO: App info → Autostart ON, Battery saver → No restrictions.\n• Samsung: Battery → Background usage limits → add ReBlox to Never sleeping apps.\n• Huawei / Honor: App launch → ReBlox → Manage manually, enable all three.\n• OPPO / realme / OnePlus: Battery → Allow background activity, and Auto launch ON.\n• vivo / iQOO: Background power consumption → Allow, and Autostart ON.\n• Infinix / TECNO: Phone Master → Auto-start manager → ReBlox ON.\nLock ReBlox in the recent-apps screen if your phone supports it. If Android refuses an automatic restart, ReBlox posts a notification with a Resume button. If it stops again and again (3 restarts in 10 minutes) it stops retrying and tells you in Logs instead of looping forever."
+    },
+    {
+      "id": "root",
+      "title": "Root isn't detected",
+      "body": "• Tap the Root chip on Home and approve the Magisk / KernelSU prompt.\n• If you denied it before, allow ReBlox in your root manager's app list, then tap the chip again.\n• Check Settings → Use root when available is on."
+    },
+    {
+      "id": "search",
+      "title": "Game search finds nothing",
+      "body": "• Try the exact game name, or paste the place ID (the number in the game's link) and tap Check.\n• Search needs internet. Logs shows the error if it failed."
+    },
+    {
+      "id": "webhook",
+      "title": "Discord webhook",
+      "body": "Settings → Discord webhook. Paste the URL, tap Send test message: it tells you whether Discord accepted it (or why not, for example 404 means the webhook was deleted).\n• Events: choose what is posted (drops, back in game, found not in game, rejoins, paused, start/stop, system problems). Alerts are colour-coded cards with the game, time in game, rejoins today and the evidence.\n• Ping: add your Discord user ID (or role:ID) to be pinged only for things that need you. Never @everyone.\n• Live status board: one message listing every account, replaced every few minutes and soon after a change, so the channel doesn't fill up.\n• Summary: a card on a timer (the timer survives restarts).\nIf nothing arrives, Logs → Problems shows the exact failure."
+    },
+    {
+      "id": "rejoincount",
+      "title": "How rejoins are counted",
+      "body": "The number on each account is rejoins since midnight, counted from a history kept on the phone, so it doesn't reset when ReBlox restarts. It counts every relaunch ReBlox did: automatic, manual (Rejoin button) and scheduled. A rejoin Roblox does by itself isn't counted. Logs shows each one with its reason."
+    },
+    {
+      "id": "signing",
+      "title": "Updates won't install (signing key)",
+      "body": "\"App not installed\" when updating almost always means the new APK was signed with a different key. Every build must use the same key, which CI takes from the GitHub secret KEYSTORE_B64.\n• In Termux, inside your repo: ./signing.sh check shows whether the secret exists and your local key's fingerprint.\n• No secret yet: ./signing.sh create makes a key and uploads it.\n• Or on GitHub: Actions → Check signing key → Run workflow.\n• Compare the fingerprint (SHA-256) at the bottom of Settings with the one in the release run's summary. If they differ, uninstall ReBlox once and install the new build; after that updates work.\nBack the key up with ./signing.sh backup. GitHub can never give the secret back."
+    },
+    {
+      "id": "analytics",
+      "title": "Usage stats (optional)",
+      "body": "Some builds can send anonymous usage stats, but only after you say yes (and only if the build has a server). Settings → Privacy & analytics shows the switch, the exact last report (\"What's sent?\"), and lets you reset your random ID.\n• Sent: app version, build type, Android version, root yes/no, number of accounts, how long monitoring has been running, how many accounts are in a game, game place IDs and how long they were played, rejoin counts, average time in a game before a drop, average time from a drop to a rejoin, and your plan (Free for now).\n• Never sent: Roblox username or ID, cookie, webhook URL, private-server links, package names, device identifiers.\n• The server doesn't store IP addresses."
+    },
+    {
+      "id": "online-help",
+      "title": "Help updates",
+      "body": "This help text can be updated without installing a new APK. ReBlox checks about every 6 hours, only accepts files signed with the project's key, and keeps the last good copy for when you're offline. If anything is wrong with a download, it's thrown away and you keep what you had. The line at the top of this page shows which copy you're reading."
+    },
+    {
+      "id": "privacy",
+      "title": "Privacy and safety",
+      "body": "• ReBlox never asks for, reads or stores your Roblox password or cookie.\n• It only uses Roblox's public APIs: presence, user lookup, profiles, avatars and game search.\n• Private-server codes are masked in logs and Discord messages.\n• ReBlox talks to Roblox, to the Discord webhook you set, to the config hosts if this build has online help turned on, and, only if you said yes, to the usage stats server described under \"Usage stats\".\n• Fetching online help sends nothing about you or your accounts. Like any download, the host sees your IP address."
+    }
+  ]
+}
